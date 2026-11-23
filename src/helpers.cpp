@@ -31,7 +31,7 @@ void stoptake() {
     clawMotor.move(-128);
 
     pros::Task([] {
-        pros::delay(500);
+        pros::delay(750);
         clawMotor.move_voltage(0);
     });
 }

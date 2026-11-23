@@ -173,6 +173,107 @@ void leftSubmissive() {
 
 }
 void rightSubmissive() {
+    // The robot should start physically in LOAD, matching pivotInitialize().
+    chassis.setPose(0, -63.5, 180);
+
+    
+
+    
+    toggler.retract();
+    liftTo(200);
+    intake();
+    moveWithVoltage(-35,-35);
+    pros::delay(420);
+
+    // toggle 1
+    moveWithVoltage(50, 50);
+    pros::delay(400);
+    moveWithVoltage(-35,-35);
+    pros::delay(450);
+
+    // toggle 2
+    moveWithVoltage(50,50);
+    pros::delay(400);
+    
+    //go to goal
+    chassis.moveDistance(-6, 250, {.forwards=false}, false); 
+    liftTo(SCORE_LOW_POS + ROT_BUFFER+60);
+    chassis.moveToPoint(0, -50, 650, {.forwards=false}, false);
+    // chassis.waitUntilDone();
+    printf("Approach pose: x=%f, y=%f, theta=%f\n",
+           chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
+    // Face the scoring location, then command the pivot straight to scoring.
+    chassis.turnToPoint(-24, -48, 600, {.forwards=false}, false);
+    // chassis.waitUntilDone();
+    // Approach the scoring point while the cascade continues toward height.
+    chassis.moveDistance(-20, 600, {.forwards=false});
+    chassis.waitUntil(12);
+    chassis.cancelMotion();
+    // Final small contact/settling movement.
+    moveWithVoltage(-15, -15);
+    pros::delay(550);
+    stopDrive();
+    // chassis.moveDistance(2, 300, {}, true);
+
+
+    //score on goal
+    liftTo(SCORE_LOW_POS-20);
+    moveWithVoltage(-15,-15);
+    pros::delay(450);
+    stoptake();
+    pros::delay(300);
+
+
+    // go to first stack
+    // chassis.moveDistance(7, 550, {}, false);
+    // liftTo(CASCADE_PICKUP_POS);
+    // printf("%lf", getLiftPosition());
+    // chassis.turnToPoint(-27.5, -72, 600, {.forwards=false}, false);
+    // moveWithVoltage(-80, -80);
+    // pros::delay(300);
+
+    // moveWithVoltage(-25, -25);
+    // pros::delay(100);
+    // intake();
+    // pros::delay(250);
+    // moveWithVoltage(-37.5,-7.5);
+    // pros::delay(800);
+    // moveWithVoltage(-80,-80);
+    // pros::delay(800);
+    // // moveWithVoltage(-16, -18.5);
+    // // pros::delay(1000);
+    // liftTo(SCORE_LOW_POS+ROT_BUFFER);
+    // chassis.turnToPoint(-24, -48, 1200, {.forwards=false, .minSpeed=40}, false);
+    // moveWithVoltage(-50, -50);
+    // pros::delay(850);
+    // stopDrive();
+
+    // //score on goal
+    // liftTo(SCORE_LOW_POS);
+    // pros::delay(450);
+    // stoptake();
+    // pros::delay(200);
+
+    // chassis.moveToPose(0, -60, -90, 1200, {.forwards=false, .lead=0.5}, false);
+
+    // chassis.moveToPoint(24, -60, 1200, {.forwards=false}, false);
+    // liftTo(CASCADE_PICKUP_POS);
+    // chassis.turnToPoint(25, 72, 800, {.forwards=false}, false);
+    // moveWithVoltage(-25, -25);
+    // pros::delay(700);
+    // intake();
+
+    // liftTo(SCORE_LOW_POS+ROT_BUFFER+20);
+    // chassis.turnToPoint(-24, -48, 1200, {.forwards=false, .minSpeed=40}, false);
+    // moveWithVoltage(-50, -50);
+    // pros::delay(850);
+    // stopDrive();
+
+    // //score on goal
+    // liftTo(SCORE_LOW_POS);
+    // pros::delay(450);
+    // stoptake();
+    // pros::delay(200);
 }
 
 void leftDominant() {
@@ -220,7 +321,7 @@ void leftDominant() {
 
 
     //score on goal
-    liftTo(SCORE_LOW_POS);
+    liftTo(SCORE_LOW_POS-20);
     pros::delay(450);
     stoptake();
     pros::delay(200);
@@ -319,7 +420,7 @@ void rightDominant() {
     //go to goal
     chassis.moveDistance(-6, 250, {.forwards=false}, false); 
     liftTo(SCORE_LOW_POS + ROT_BUFFER+60);
-    chassis.moveToPoint(0, -48, 650, {.forwards=false}, false);
+    chassis.moveToPoint(0, -50, 650, {.forwards=false}, false);
     // chassis.waitUntilDone();
     printf("Approach pose: x=%f, y=%f, theta=%f\n",
            chassis.getPose().x, chassis.getPose().y, chassis.getPose().theta);
@@ -331,17 +432,18 @@ void rightDominant() {
     chassis.waitUntil(17);
     chassis.cancelMotion();
     // Final small contact/settling movement.
-    moveWithVoltage(-20, -20);
+    moveWithVoltage(-15, -15);
     pros::delay(350);
     stopDrive();
     // chassis.moveDistance(2, 300, {}, true);
 
 
     //score on goal
-    liftTo(SCORE_LOW_POS);
+    liftTo(SCORE_LOW_POS-20);
+    moveWithVoltage(-15,-15);
     pros::delay(450);
     stoptake();
-    pros::delay(200);
+    pros::delay(300);
 
 
     // go to first stack
