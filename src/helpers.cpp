@@ -7,9 +7,7 @@
 
 bool armMoving = false;
 
-double angular_kp = 2.05;
-double angular_ki = 0.2;
-double angular_kd = 11.6;
+
 
 
 

@@ -48,19 +48,20 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 // #186 documents 5.5W motors not always being ratioed the same as 11W ones
 // in a group. Keep an eye on drift/uneven power between the front and rear
 // motors; if you see it, that's likely why.
-pros::MotorGroup leftMotors({-1, -6, -18}, pros::MotorGearset::blue);  // left motor group
-pros::MotorGroup rightMotors({2, 15, 19}, pros::MotorGearset::blue);   // right motor group
+pros::MotorGroup rightMotors({4, -5, 20}, pros::MotorGearset::blue);  // left motor group
+pros::MotorGroup leftMotors({-7, 8, -9}, pros::MotorGearset::blue);   // right motor group
 
 // lift - cascade (port 12, reversed) permanent motor
 // ptoMotor switches between intake and cascade
-pros::Motor leftLiftMotor(-20, pros::MotorGearset::green);
+pros::Motor leftLiftMotor(-10, pros::MotorGearset::green);
 pros::Motor rightLiftMotor(11, pros::MotorGearset::green);
 
-pros::MotorGroup lift({-20, 11}, pros::MotorGearset::green);
+pros::MotorGroup lift({-2, 10}, pros::MotorGearset::green);
+pros::Motor toggle(19);
 
 
 // pivot (claw pitch, port 6) and flip (claw rotation, port 16 reversed)
-pros::Motor clawMotor(-13, pros::MotorGearset::green);
+pros::Motor clawMotor(-1, pros::MotorGearset::green);
 
 // Dedicated pivot feedback sensor on port 9. Negative port reverses its
 // reported direction, so pivot-up should produce increasing position.
@@ -69,7 +70,7 @@ enum class ArmState {PICKUP, RAISING, FALLING};
 ArmState armState = ArmState::PICKUP;
 
 // pneumatics
-pros::adi::Pneumatics toggler('A', true, false);
+// pros::adi::Pneumatics toggler('A', true, false);
 
 // TODO: tune all of these once the mechanism is built out
 
@@ -193,13 +194,13 @@ pros::Imu imu(12);
 pros::Distance liftDist(18);
 // tracking wheels
 // vertical odometry rotation sensor, port 7, reversed
-pros::Rotation verticalEnc(-17);
+pros::Rotation verticalEnc(-15);
 // horizontal odometry rotation sensor, port 10, reversed
-pros::Rotation horizontalEnc(16);
+pros::Rotation horizontalEnc(-16);
 // horizontal tracking wheel. 2" diameter, 4" offset behind center (negative)
-lemlib::TrackingWheel horizontal(&horizontalEnc, 2, -3.9);
+lemlib::TrackingWheel horizontal(&horizontalEnc, 2, 3.125);
 // vertical tracking wheel. 2" diameter, 0.15" offset right of center (positive)
-lemlib::TrackingWheel vertical(&verticalEnc, 2, -0.5);
+lemlib::TrackingWheel vertical(&verticalEnc, 2, 1.25);
 
 // drivetrain settings
 lemlib::Drivetrain drivetrain(&leftMotors,
@@ -235,9 +236,9 @@ lemlib::ControllerSettings angularController(angular_kp,
 );
 
 // secondary angular controller, used for tighter U40-class turns
-lemlib::ControllerSettings angularControllerU40(4.3,
-                                             0.27,
-                                             21.5,
+lemlib::ControllerSettings angularControllerU40(angular_kpU40,
+                                             angular_kiU40,
+                                             angular_kdU40,
                                              4,
                                              1,
                                              75,
@@ -265,9 +266,9 @@ lemlib::ExpoDriveCurve steerCurve(13, 13, 1);
 lemlib::Chassis chassis(drivetrain, linearController, angularController, angularControllerU40, sensors, &throttleCurve, &steerCurve);
 
 // distance sensors
-pros::Distance leftDist(18);
-pros::Distance rightDist(5);
-pros::Distance backDist(17);
+// pros::Distance leftDist(18);
+// pros::Distance rightDist(5);
+// pros::Distance backDist(17);
 
 #if RCL_ENABLED
 // RCL wall-distance sensors: (horizontal offset in, vertical offset in, sensor heading relative to bot in deg)
@@ -404,6 +405,7 @@ constexpr double SCORE_MAX_POS = 1600;
 void opcontrol() {
     chassis.setPose(0, 0, 0);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
+    toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
     lift.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
     printf("\nDriver Control Started\n");
     opControl = true;
@@ -440,16 +442,22 @@ void opcontrol() {
 
           
 
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)) toggler.toggle();
 
         bool bPressed = controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B);
         bool r1Pressed = controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1);
         bool r2Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
         bool l1Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
         bool l2Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
+        bool aHeld = controller.get_digital(pros::E_CONTROLLER_DIGITAL_A);
 
 
         if (bPressed) movingToPickup = !movingToPickup;
+
+        if (aHeld) {
+            toggle.move(127);
+        } else {
+            toggle.brake();
+        }
 
         if (movingToPickup) {
             lift.move_absolute(CASCADE_PICKUP_POS, 150);
@@ -457,13 +465,16 @@ void opcontrol() {
                 movingToPickup = false;
             }
         } else{
-            if (r2Held) lift.move(127);
+            if (r2Held) {
+                lift.move(127);
+                toggle.move(-127);
+            }
             else if (l2Held) lift.move(-96);
             else lift.brake();
+
+            if (aHeld) toggle.move(127);
+            else toggle.brake();
         }
-
-        // ! CHANGE CLAW TO A TOGGLE BUTTON IF CONSTANT PRESSURE NEEDS TO BE APPLIED
-
 
         // R1 toggle:
         // First press  -> forward
