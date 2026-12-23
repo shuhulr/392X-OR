@@ -247,18 +247,6 @@ lemlib::ControllerSettings angularControllerU40(angular_kpU40,
                                              0
 );
 
-// third angular controller, used for bigger O100-class turns
-lemlib::ControllerSettings angularControllerO100(angular_kpO100,
-                                             angular_kiO100,
-                                             angular_kdO100,
-                                             5,
-                                             1,
-                                             75,
-                                             3,
-                                             500,
-                                             0
-);
-
 // sensors for odometry.
 // RCL relies on the IMU for heading and distance sensors for X/Y, so the
 // tracking wheels are left out of the odometry chain while it's enabled.
@@ -275,7 +263,7 @@ lemlib::ExpoDriveCurve throttleCurve(13, 13, 1);
 lemlib::ExpoDriveCurve steerCurve(13, 13, 1);
 
 // create the chassis
-lemlib::Chassis chassis(drivetrain, linearController, angularController, angularControllerU40, angularControllerO100, sensors, &throttleCurve, &steerCurve);
+lemlib::Chassis chassis(drivetrain, linearController, angularController, angularControllerU40, sensors, &throttleCurve, &steerCurve);
 
 // distance sensors
 // pros::Distance leftDist(18);
@@ -416,7 +404,7 @@ constexpr double SCORE_MAX_POS = 1600;
 
 void opcontrol() {
     pros::delay(3000);
-    pidTuneAngular(30);
+    benchmarkTurns();
     /*
     chassis.setPose(0, 0, 0);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);

@@ -79,7 +79,7 @@ constexpr double MIN_STEP = 0.001;
 
 double kpStep = 0.1;
 double kdStep = 2;
-double kiStep = 0.01;
+double kiStep = 0.005;
 
 float lateral_kp;
 float lateral_ki;
@@ -291,9 +291,9 @@ void tune_kd(int target, int& oscillation, int& correct) {
     if (tune_angular_kd > 10) {
         kdStep = 0.5;
     } else if (tune_angular_kd > 5) {
-        kdStep = 1;
+        kdStep = 3;
     } else {
-        kdStep = 2;
+        kdStep = 3;
     }
 
     if (oscillation > 0) {
@@ -313,6 +313,9 @@ void tune_kd(int target, int& oscillation, int& correct) {
 
 }
 
+
+// Sum of error sizes over the current passing Ki streak
+double streakErrorSum = 0;
 
 // Tune Ki
 void tune_ki(int target, int& oscillation, int& correct) {
@@ -339,10 +342,12 @@ void tune_ki(int target, int& oscillation, int& correct) {
     } else {
 
         correct++;
+        streakErrorSum += fabs(currError);
     }
 
     if (correct == 0) {
         kiStep = std::max(kiStep * 0.8, MIN_STEP);
+        streakErrorSum = 0;
     }
 }
 
@@ -360,7 +365,7 @@ void pidTuneAngular(int target) {
 
     kpStep = 0.1;
     kdStep = 0.5;
-    kiStep = 0.01;
+    kiStep = 0.1;
 
     int correct = 0;
 
@@ -395,6 +400,7 @@ void pidTuneAngular(int target) {
 
 
     correct = 0;
+    streakErrorSum = 0;
 
     // Tune Ki
     do {
@@ -409,12 +415,13 @@ void pidTuneAngular(int target) {
 
     } while (correct < 3);
 
-    printf("\nType,Kp,Ki,Kd,error,oscillation\n");
-    printf("%d,%.4f,%.4f,%.4f\n",
+    printf("\nTarget,Kp,Ki,Kd,AvgError\n");
+    printf("%d,%.4f,%.4f,%.4f,%.4f\n",
         target,
         tune_angular_kp,
         tune_angular_ki,
-        tune_angular_kd
+        tune_angular_kd,
+        streakErrorSum / correct
     );
     fflush(stdout);
 }
@@ -569,5 +576,113 @@ void tunePIDLateral(int target) {
         lateral_ki,
         lateral_kd
     );
+    fflush(stdout);
+}
+
+
+void tuneAll(std::initializer_list<TuneJob> jobs) {
+    int total = jobs.size();
+    int i = 0;
+
+    while (i < total) {
+        TuneJob job = jobs.begin()[i];
+
+        printf("\n[%d/%d] %s %d. A = run, Y = skip, B = back.\n",
+               i + 1, total,
+               job.type == ANGULAR ? "ANGULAR" : "LATERAL",
+               job.target);
+        fflush(stdout);
+
+        // ignore presses made before this prompt
+        controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A);
+        controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y);
+        controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B);
+
+        while (true) {
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
+                pros::delay(500); // time to get your hands clear
+                if (job.type == ANGULAR) {
+                    pidTuneAngular(job.target);
+                } else {
+                    tunePIDLateral(job.target);
+                }
+                i++;
+                break;
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+                i++;
+                break;
+            }
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+                if (i > 0) {
+                    i--;
+                } else {
+                    printf("Already at the first one.\n");
+                    fflush(stdout);
+                }
+                break;
+            }
+            pros::delay(20);
+        }
+    }
+    printf("\nALL DONE\n");
+    fflush(stdout);
+}
+
+void benchmarkTurns() {
+    struct GainSet { int target; float kp, ki, kd; };
+    static const GainSet sets[] = {
+        {10,4.5,0,6}, {10,4.5,0.018,6},
+        {20,3,0,6},
+        {30,3,0,11.5}, {30,3,0.018,13},
+        {40,3,0,14.5}, {40,3,0.01,15.5},
+        {45,3,0.0018,15.5}, {45,3,0,14.5},
+        {60,2.8,0,15}, {60,3,0.006,17},
+        {75,2.6,0.0028,14.5}, {75,2.5,0,13.5},
+        {90,2.4,0.0295,14.5}, {90,2.2,0.045,13.6}, {90,2.4,0.0028,13.5}, {90,2.3,0.0148,13},
+        {105,2.3,0.0577,14.1}, {105,2.4,0.0339,14.4}, {105,2.3,0.0318,13.5},
+        {120,2.2,0.0477,13.4}, {120,2.3,0.0198,13.6},
+        {135,2.3,0.0238,14}, {135,2.2,0.0747,13.5},
+        {150,2.2,0.0544,13.5}, {150,2.3,0.0706,15.3},
+        {165,3,0.0218,22.4}, {165,3,0.3362,23.4},
+        {175,3,0.2361,18.4}, {175,3,0.1952,18}
+    };
+
+    printf("\ntarget,kp,ki,kd,settleMs,error,misses\n");
+
+    for (const GainSet& s : sets) {
+        float totalTime = 0, totalError = 0;
+        int misses = 0;
+
+        for (int run = 0; run < 3; run++) {
+            chassis.setPose(0, 0, 0);
+            uint32_t start = pros::millis();
+            uint32_t lastOutside = start;
+            float error = s.target;
+
+            chassis.turnToHeading(s.target, 1000,
+                {.angularConstants = {s.kp, s.ki, s.kd,
+                    s.target <= 30 ? startiSmall : startiBig}},
+                true);
+
+            // watch a bit past the timeout to catch coasting
+            while (pros::millis() - start < 1200) {
+                error = lemlib::angleError(s.target, chassis.getPose().theta, false);
+                if (fabs(error) > 1.0) lastOutside = pros::millis();
+                pros::delay(10);
+            }
+
+            totalTime += lastOutside - start;
+            totalError += fabs(error);
+            if (fabs(error) > 1.0) misses++;
+            pros::delay(300);
+        }
+
+        printf("%d,%.4f,%.4f,%.4f,%.0f,%.4f,%d\n",
+               s.target, s.kp, s.ki, s.kd,
+               totalTime / 3, totalError / 3, misses);
+        fflush(stdout);
+    }
+    printf("DONE\n");
     fflush(stdout);
 }

@@ -5,6 +5,8 @@
 #include "pros/adi.hpp"
 #include "pros/distance.hpp"
 #include "pros/motors.hpp"
+#include <initializer_list>
+
 
 // ============================================================
 // FEATURE FLAGS
@@ -17,6 +19,17 @@
 #if RCL_ENABLED
 #include "RclTracking.hpp"
 #endif
+
+
+enum TuneType { ANGULAR, LATERAL };
+
+struct TuneJob {
+    TuneType type;
+    int target;
+};
+
+void tuneAll(std::initializer_list<TuneJob> jobs);
+void benchmarkTurns();
 
 // Declare chassis so other files can use it
 extern lemlib::Chassis chassis;
@@ -68,6 +81,25 @@ inline float angular_kd = 11.6;
 inline float angular_kpU40 = 4.35;
 inline float angular_kiU40 = 0.0;
 inline float angular_kdU40 = 21.5;
+
+
+/* 
+Angle	Kp	Ki	Kd	Settle (ms)	Error (°)	Misses (of 3)
+10	4.5	0.018	6	540	0.87	1
+20	3	0	6	573	0.69	1
+30	3	0	11.5	320	0.43	0
+40	3	0	14.5	647	0.72	1
+45	3	0	14.5	663	0.54	1
+60	3	0.006	17	410	0.81	0
+75	2.5	0	13.5	450	0.37	0
+90	2.4	0.0028	13.5	860	0.89	1
+105	2.3	0.0318	13.5	743	1.06	1
+120	2.3	0.0198	13.6	760	0.78	1
+135	2.3	0.0238	14	810	0.84	1
+150	2.3	0.0706	15.3	803	1.08	1
+165	3	0.0218	22.4	670	0.37	0
+175	3	0.0218	22.4	untested	untested	untested
+*/
 
 extern void tune_kp(int target, int& oscillation);
 extern void tune_ki(int target, int& oscillation);
