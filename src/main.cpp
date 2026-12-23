@@ -403,6 +403,9 @@ constexpr double SCORE_MAX_POS = 1600;
 
 
 void opcontrol() {
+    pros::delay(3000);
+    pidTuneAngular(30);
+    /*
     chassis.setPose(0, 0, 0);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -509,5 +512,5 @@ void opcontrol() {
         }
         
         pros::delay(10);
-    }
+    }*/
 }   

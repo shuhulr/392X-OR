@@ -61,12 +61,12 @@ extern double distanceResetY(int wallOffset);
 extern double distanceResetY(int y, double heading);
 extern void pidTuneAngular(int target);
 
-inline double angular_kp = 2.1;
-inline double angular_ki = 0.0;
-inline double angular_kd = 11.6;
-inline double angular_kpU40 = 4.35;
-inline double angular_kiU40 = 0.0;
-inline double angular_kdU40 = 21.5;
+inline float angular_kp = 2.1;
+inline float angular_ki = 0.0;
+inline float angular_kd = 11.6;
+inline float angular_kpU40 = 4.35;
+inline float angular_kiU40 = 0.0;
+inline float angular_kdU40 = 21.5;
 
 extern void tune_kp(int target, int& oscillation);
 extern void tune_ki(int target, int& oscillation);

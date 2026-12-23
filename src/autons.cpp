@@ -30,33 +30,35 @@ bool transferTaskOn = true;
 void PIDTesting() {
 
     // Pivot continues moving toward LOAD during the turn.
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(60, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(90, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(120, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(150, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(180, 2000, {}, false);
-    pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(60, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(90, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(120, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(150, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(180, 2000, {}, false);
+    // pros::delay(5000);
 
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(10, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(20, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(30, 2000, {}, false);
-    pros::delay(5000);
-    chassis.setPose(0, 0, 0);
-    chassis.turnToHeading(39, 2000, {}, false);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(10, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(20, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(30, 2000, {}, false);
+    // pros::delay(5000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.turnToHeading(39, 2000, {}, false);
+
+    pidTuneAngular(10);
 
 
     // LATERAL
