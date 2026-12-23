@@ -23,6 +23,7 @@ extern lemlib::Chassis chassis;
 extern lemlib::ControllerSettings linearController;
 extern lemlib::ControllerSettings angularController;
 extern lemlib::ControllerSettings angularControllerU40;
+extern lemlib::ControllerSettings angularControllerO100;
 extern pros::Controller controller;
 
 
