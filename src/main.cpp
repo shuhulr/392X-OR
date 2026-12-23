@@ -263,7 +263,7 @@ lemlib::ExpoDriveCurve throttleCurve(13, 13, 1);
 lemlib::ExpoDriveCurve steerCurve(13, 13, 1);
 
 // create the chassis
-lemlib::Chassis chassis(drivetrain, linearController, angularController, angularControllerU40, sensors, &throttleCurve, &steerCurve);
+lemlib::Chassis chassis(drivetrain, linearController, angularController, angularControllerU40, sensors, &throttleCurve, &steerCurve, turnGainTable);
 
 // distance sensors
 // pros::Distance leftDist(18);

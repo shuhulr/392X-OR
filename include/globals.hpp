@@ -6,6 +6,9 @@
 #include "pros/distance.hpp"
 #include "pros/motors.hpp"
 #include <initializer_list>
+#include <memory_resource>
+#include <unordered_map>
+#include <vector>
 
 
 // ============================================================
@@ -100,6 +103,27 @@ Angle	Kp	Ki	Kd	Settle (ms)	Error (°)	Misses (of 3)
 165	3	0.0218	22.4	670	0.37	0
 175	3	0.0218	22.4	untested	untested	untested
 */
+
+// Gains LemLib uses for every turnToHeading / turnToPoint, by how far the robot has to turn.
+// Between two angles it blends their gains in a straight line. Passing .angularConstants to a turn overrides this.
+// kP is from the table above; kD is a bit higher so turns stop overshooting.
+// push: extra power that finishes a turn which stopped more than 0.8 degrees off.
+inline const std::pmr::unordered_map<float, std::pmr::vector<float>> turnGainTable = {
+    // angle, {kP, kI, kD, anti windup, push}
+    {10, {4.5, 0.06, 6.5, 3, 20}},
+    {20, {3, 0.06, 6.5, 3, 20}},
+    {30, {3, 0.06, 12.4, 3, 20}},
+    {40, {3, 0.06, 15.6, 5, 20}},
+    {45, {3, 0.06, 15.6, 5, 20}},
+    {60, {3, 0.06, 19.2, 5, 20}},
+    {75, {2.5, 0.06, 15.3, 5, 20}},
+    {90, {2.4, 0.06, 15.3, 5, 20}},
+    {105, {2.3, 0.06, 15.3, 5, 20}},
+    {120, {2.3, 0.06, 15.4, 5, 20}},
+    {135, {2.3, 0.06, 15.8, 5, 20}},
+    {150, {2.3, 0.06, 17.3, 5, 20}},
+    {165, {3, 0.06, 25.3, 5, 20}},
+};
 
 extern void tune_kp(int target, int& oscillation);
 extern void tune_ki(int target, int& oscillation);

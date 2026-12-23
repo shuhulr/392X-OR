@@ -58,7 +58,15 @@ void PIDTesting() {
     // chassis.setPose(0, 0, 0);
     // chassis.turnToHeading(39, 2000, {}, false);
 
-    pidTuneAngular(10);
+    // pidTuneAngular(10);
+
+    // LemLib picks the gains from turnGainTable in globals.hpp
+    for (int angle : {60, 90, 120, 150, 180}) {
+        chassis.setPose(0, 0, 0);
+        chassis.turnToHeading(angle, 2000, {}, false);
+        printf("\n"); // so the result shows in the terminal right away
+        pros::delay(5000);
+    }
 
 
     // LATERAL
