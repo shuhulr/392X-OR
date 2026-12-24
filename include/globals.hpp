@@ -51,7 +51,7 @@ extern pros::MotorGroup lift;
 extern pros::MotorGroup leftMotors;
 extern pros::MotorGroup rightMotors;
 extern pros::Motor clawMotor;
-extern pros::adi::Pneumatics toggler;
+extern pros::Motor toggle;
 extern pros::Distance leftDist;
 extern pros::Distance rightDist;
 extern pros::Distance backDist;
