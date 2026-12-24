@@ -78,9 +78,10 @@ extern double distanceResetY(int wallOffset);
 extern double distanceResetY(int y, double heading);
 extern void pidTuneAngular(int target);
 
-inline float angular_kp = 2.1;
+// steering gains for moveToPose (turns, swings and moveToPoint use turnGainTable below)
+inline float angular_kp = 2.4;
 inline float angular_ki = 0.0;
-inline float angular_kd = 11.6;
+inline float angular_kd = 22;
 inline float angular_kpU40 = 4.35;
 inline float angular_kiU40 = 0.0;
 inline float angular_kdU40 = 21.5;

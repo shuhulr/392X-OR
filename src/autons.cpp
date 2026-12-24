@@ -61,39 +61,65 @@ void PIDTesting() {
     // pidTuneAngular(10);
 
     // LemLib picks the gains from turnGainTable in globals.hpp
-    for (int angle : {60, 90, 120, 150, 180}) {
-        chassis.setPose(0, 0, 0);
-        chassis.turnToHeading(angle, 2000, {}, false);
-        printf("\n"); // so the result shows in the terminal right away
-        pros::delay(5000);
-    }
+    // for (int angle : {60, 90, 120, 150, 180}) {
+    //     chassis.setPose(0, 0, 0);
+    //     chassis.turnToHeading(angle, 2000, {}, false);
+    //     printf("\n"); // so the result shows in the terminal right away
+    //     pros::delay(5000);
+    // }
 
 
     // LATERAL
-    // chassis.setPose(0, 0, 0);
+    chassis.setPose(0, 0, 0);
+    chassis.moveDistance(6, 2000, {}, false);
+    pros::delay(2000);
+    chassis.moveDistance(-6, 2000, {.forwards=false}, false);
+    pros::delay(2000);
+    chassis.setPose(0, 0, chassis.getPose().theta);
+    chassis.moveDistance(12, 2000, {}, false);
+    pros::delay(2000);
+    chassis.moveDistance(-12, 2000, {.forwards=false}, false);
+    pros::delay(2000);
+    chassis.setPose(0, 0, chassis.getPose().theta);
+    chassis.moveDistance(24, 2000, {}, false);
+    pros::delay(2000);
+    chassis.moveDistance(-24, 2000, {.forwards=false}, false);
+    pros::delay(2000);
+    chassis.setPose(0, 0, chassis.getPose().theta);
+    chassis.moveDistance(36, 2000, {}, false);
+    pros::delay(2000);
+    chassis.moveDistance(-36, 2000, {.forwards=false}, false);
+    pros::delay(2000);
+    chassis.setPose(0, 0, chassis.getPose().theta);
+    chassis.moveDistance(48, 2000, {}, false);
+    pros::delay(2000);
+    chassis.moveDistance(-48, 2000, {.forwards=false}, false);
+    pros::delay(2000);
+
+
     // chassis.moveToPoint(0, 6, 2000, {}, false);
     // pros::delay(2000);
-    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=5}, false);
+    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=0}, false);
     // pros::delay(2000);
     // chassis.setPose(0, 0, chassis.getPose().theta);
     // chassis.moveToPoint(0, 12, 2000, {}, false);
     // pros::delay(2000);
-    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=5}, false);
+    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=0}, false);
     // pros::delay(2000);
     // chassis.setPose(0, 0, chassis.getPose().theta);
     // chassis.moveToPoint(0, 24, 2000, {}, false);
     // pros::delay(2000);
-    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=5}, false);
+    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=0}, false);
     // pros::delay(2000);
     // chassis.setPose(0, 0, chassis.getPose().theta);
     // chassis.moveToPoint(0, 36, 2000, {}, false);
     // pros::delay(2000);
-    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=5}, false);
+    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=0}, false);
     // pros::delay(2000);
     // chassis.setPose(0, 0, chassis.getPose().theta);
     // chassis.moveToPoint(0, 48, 2000, {}, false);
     // pros::delay(2000);
-    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=5}, false);
+    // chassis.moveToPoint(0, 0, 2000, {.forwards=false, .maxAngularSpeed=0}, false);
     // pros::delay(2000);
 
 }

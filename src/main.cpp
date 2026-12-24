@@ -212,9 +212,9 @@ lemlib::Drivetrain drivetrain(&leftMotors,
 );
 
 // lateral motion controller
-lemlib::ControllerSettings linearController(7.1,  // kP
+lemlib::ControllerSettings linearController(8,    // kP
                                             0.24,  // kI
-                                            12.1,    // kD
+                                            25,    // kD
                                             2,     // anti windup
                                             0.5,   // small error range (in)
                                             100,   // small error timeout (ms)
@@ -403,9 +403,9 @@ constexpr double SCORE_MAX_POS = 1600;
 
 
 void opcontrol() {
-    pros::delay(3000);
-    benchmarkTurns();
-    /*
+    // pros::delay(3000);
+    // benchmarkTurns();
+    
     chassis.setPose(0, 0, 0);
     chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
     toggle.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -512,5 +512,5 @@ void opcontrol() {
         }
         
         pros::delay(10);
-    }*/
+    }
 }   
