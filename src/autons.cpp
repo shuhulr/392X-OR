@@ -19,7 +19,7 @@ extern bool screenTaskRunning;
 
 lemlib::Pose origin(0, 0, 0);
 lemlib::Pose rightStart(-7.5, -61.5, 127);
-lemlib::Pose leftStart(7.5, -61.5, -127);
+lemlib::Pose leftStart(6.8, -59.8, -132.7);
 // (0, 0, 0) is center of field facing red side
 
 
@@ -458,10 +458,12 @@ void leftDominant() {
     pros::delay(50);
 
     // get ts 3 stack (shuhul = chud boi)
-    chassis.turnToPoint(24, -71, 500, {.forwards = false}, false);
+    chassis.turnToPoint(24.5, -67.5, 800, {.forwards = false}, false);
     intake();
-    chassis.moveDistance(-10, 600, {.forwards = false}, false);
+    //chassis.moveDistance(-10, 600, {.forwards = false}, false);
     pros::delay(300);
+    moveWithVoltage(-20, -20);
+    pros::delay(2000);
 
     // pull out from 3 stack (pause)
     liftTo(SCORE_LOW_POS + ROT_BUFFER + 60);
