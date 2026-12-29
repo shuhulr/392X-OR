@@ -19,7 +19,7 @@ extern bool screenTaskRunning;
 
 lemlib::Pose origin(0, 0, 0);
 lemlib::Pose rightStart(-7.5, -61.5, 127);
-lemlib::Pose leftStart(6.8, -59.8, -132.7);
+lemlib::Pose leftStart(6.8, -59.8, -132);
 // (0, 0, 0) is center of field facing red side
 
 
@@ -430,49 +430,47 @@ void rightDominant() {
 }
 
 void leftDominant() {
-    // The robot should start physically in LOAD, matching pivotInitialize().
     chassis.setPose(leftStart);
+    liftTo(40);
 
     // toggle twice
     intake();
-    liftTo(SCORE_LOW_POS + ROT_BUFFER+60);
+    liftTo(SCORE_LOW_POS + ROT_BUFFER);
     toggle.move_relative(1440.0, 200);
     pros::delay(700);
 
     // move to goal (ayo sus)
-    chassis.moveDistance(-10, 600, {.forwards = false}, false);
-    moveWithVoltage(-15, -15);
-    pros::delay(350);
-    stopDrive();
+    chassis.moveToPoint(24, -48, 600, {.forwards = false}, true);
+    chassis.waitUntil(6.5);
+    moveWithVoltage(-20, -20);
+    liftTo(SCORE_LOW_POS);
+    pros::delay(450);
 
     //score on goal
-    liftTo(SCORE_LOW_POS-20);
-    moveWithVoltage(-25,-25);
-    pros::delay(450);
     stoptake();
     pros::delay(300);
 
     // move out from goal
-    chassis.moveDistance(8, 600, {}, false);
+    chassis.moveDistance(6.5, 600, {}, false);
     liftTo(CASCADE_PICKUP_POS);
     pros::delay(50);
 
     // get ts 3 stack (shuhul = chud boi)
-    chassis.turnToPoint(24.5, -67.5, 800, {.forwards = false}, false);
+    chassis.turnToPoint(24, -69, 1000, {.forwards = false}, false);
     intake();
-    //chassis.moveDistance(-10, 600, {.forwards = false}, false);
-    pros::delay(300);
+    chassis.moveDistance(-10, 900, {.forwards = false}, false);
+    chassis.waitUntil(6);
+    pros::delay(150);
     moveWithVoltage(-20, -20);
-    pros::delay(2000);
+    pros::delay(400);
 
     // pull out from 3 stack (pause)
     liftTo(SCORE_LOW_POS + ROT_BUFFER + 60);
-    chassis.moveToPoint(8, -48, 700, {.forwards = true}, false);
-    pros::delay(20);
-    chassis.turnToPoint(24, -48, 500, {.forwards = false}, false);
+    chassis.moveToPoint(8, -48, 1000, {.forwards = true}, false);
+    chassis.turnToPoint(24, -48, 1000, {.forwards = false}, false);
 
     // go to goal
-    chassis.moveDistance(-10, 500, {.forwards = false}, false);
+    chassis.moveToPoint(24,-48, 500, {.forwards = false}, false);
     moveWithVoltage(-25, -25);
     pros::delay(350);
 
@@ -483,16 +481,17 @@ void leftDominant() {
     pros::delay(300);
 
     // get first stack
-    chassis.moveDistance(10, 550, {}, false);
+    chassis.moveToPoint(6, -48, 550, {}, false);
     liftTo(CASCADE_PICKUP_POS);
     printf("%lf", getLiftPosition());
     chassis.turnToPoint(24, -24, 550, {.forwards=false}, false);
     intake();
     chassis.moveToPoint(24, -24, 800, {.forwards=false}, true);
-    chassis.waitUntil(10);
+    chassis.waitUntil(13);
     chassis.cancelMotion();
     moveWithVoltage(-20, -20);
-    pros::delay(700);
+    pros::delay(500);
+    //chassis.moveToPoint(chassis.getPose().theta )
     liftTo(SCORE_LOW_POS+ROT_STACK_SIZE+ROT_BUFFER);
     moveWithVoltage(-30,-30);
     pros::delay(250);

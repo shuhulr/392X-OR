@@ -451,12 +451,12 @@ void opcontrol() {
         bool r2Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2);
         bool l1Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
         bool l2Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
-        bool aHeld = controller.get_digital(pros::E_CONTROLLER_DIGITAL_A);
+        bool downHeld = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
 
 
         if (bPressed) movingToPickup = !movingToPickup;
 
-        if (aHeld) {
+        if (downHeld) {
             toggle.move(127);
         } else {
             toggle.brake();
@@ -475,7 +475,7 @@ void opcontrol() {
             else if (l2Held) lift.move(-96);
             else lift.brake();
 
-            if (aHeld) toggle.move(127);
+            if (downHeld) toggle.move(127);
             else toggle.brake();
         }
 
