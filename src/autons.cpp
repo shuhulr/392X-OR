@@ -441,32 +441,30 @@ void leftDominant() {
 
     // move to goal (ayo sus)
     chassis.moveToPoint(24, -48, 600, {.forwards = false}, true);
-    chassis.waitUntil(6.5);
-    moveWithVoltage(-20, -20);
+    chassis.waitUntil(6);
+    chassis.cancelMotion();
+    moveWithVoltage(-35, -35);
     liftTo(SCORE_LOW_POS);
-    pros::delay(450);
+    pros::delay(525);
 
     //score on goal
     stoptake();
     pros::delay(300);
 
     // move out from goal
-    chassis.moveDistance(6.5, 600, {}, false);
+    chassis.moveDistance(6, 600, {}, false);
     liftTo(CASCADE_PICKUP_POS);
     pros::delay(50);
 
     // get ts 3 stack (shuhul = chud boi)
-    chassis.turnToPoint(24, -69, 1000, {.forwards = false}, false);
+    chassis.turnToPoint(27.5, -69, 600, {.forwards = false}, false);
     intake();
-    chassis.moveDistance(-10, 900, {.forwards = false}, false);
-    chassis.waitUntil(6);
-    pros::delay(150);
-    moveWithVoltage(-20, -20);
-    pros::delay(400);
+    moveWithVoltage(-30, -45);
+    pros::delay(900);
 
     // pull out from 3 stack (pause)
     liftTo(SCORE_LOW_POS + ROT_BUFFER + 60);
-    chassis.moveToPoint(8, -48, 1000, {.forwards = true}, false);
+    chassis.moveToPoint(7, -45, 1000, {.forwards = true}, false);
     chassis.turnToPoint(24, -48, 1000, {.forwards = false}, false);
 
     // go to goal
@@ -481,25 +479,27 @@ void leftDominant() {
     pros::delay(300);
 
     // get first stack
-    chassis.moveToPoint(6, -48, 550, {}, false);
+    // chassis.moveToPoint(3, -48, 800, {}, false);
+    chassis.moveDistance(7, 700, {}, false);
+
+
     liftTo(CASCADE_PICKUP_POS);
     printf("%lf", getLiftPosition());
-    chassis.turnToPoint(24, -24, 550, {.forwards=false}, false);
+    chassis.turnToPoint(24, -22, 550, {.forwards=false}, false);
     intake();
-    chassis.moveToPoint(24, -24, 800, {.forwards=false}, true);
-    chassis.waitUntil(13);
+    chassis.moveToPoint(24, -22, 800, {.forwards=false}, true);
+    chassis.waitUntil(13.75);
     chassis.cancelMotion();
-    moveWithVoltage(-20, -20);
+    moveWithVoltage(-27.5, -27.5);
     pros::delay(500);
     //chassis.moveToPoint(chassis.getPose().theta )
     liftTo(SCORE_LOW_POS+ROT_STACK_SIZE+ROT_BUFFER);
-    moveWithVoltage(-30,-30);
-    pros::delay(250);
+
     
 
 
     // go to goal (3rd time)
-    chassis.turnToPoint(24, -48, 600, {.forwards=false}, false);
+    chassis.turnToPoint(24, -48, 750, {.forwards=false}, false);
     chassis.moveDistance(-20, 800, {.forwards=false});
     chassis.waitUntil(14);
     chassis.cancelMotion();
@@ -522,21 +522,21 @@ void leftDominant() {
     chassis.cancelMotion();
     moveWithVoltage(-20, -20);
     pros::delay(700);
-    liftTo(SCORE_LOW_POS+ROT_BUFFER+ROT_STACK_SIZE + ROT_STACK_SIZE);
+    liftTo(SCORE_LOW_POS+ROT_BUFFER+ROT_STACK_SIZE + ROT_STACK_SIZE, 1100);
     moveWithVoltage(-30,-30);
     pros::delay(250);
     
 
     //go to goal (4th time)
-    chassis.turnToPoint(24, -48, 600, {.forwards=false, .maxSpeed=100}, false);
+    chassis.turnToPoint(24, -48, 800, {.forwards=false, .maxSpeed=127}, false);
     chassis.moveDistance(-20, 800, {.forwards=false});
     chassis.waitUntil(14);
     chassis.cancelMotion();
     moveWithVoltage(-10, -10);
     pros::delay(300);
     stopDrive();
-    liftTo(SCORE_LOW_POS+ROT_STACK_SIZE + ROT_STACK_SIZE);
-    pros::delay(300);
+    liftTo(SCORE_LOW_POS+ROT_STACK_SIZE + ROT_STACK_SIZE-20);
+    pros::delay(200);
     stoptake();
     
     
