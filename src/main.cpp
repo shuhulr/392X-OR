@@ -58,6 +58,8 @@ pros::Motor rightLiftMotor(11, pros::MotorGearset::green);
 
 pros::MotorGroup lift({-2, 10}, pros::MotorGearset::green);
 pros::Motor toggle(19);
+pros::Rotation toggleEnc(17);
+
 
 
 // pivot (claw pitch, port 6) and flip (claw rotation, port 16 reversed)
@@ -422,6 +424,7 @@ void opcontrol() {
 
     ClawState clawState = ClawState::OFF;
     uint32_t clawReverseStart = 0;
+    bool toggleReset = false;
 
     while (true) {
         // Isolated cascade test: stop drivetrain, engage the PTO, then run both
@@ -452,15 +455,13 @@ void opcontrol() {
         bool l1Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1);
         bool l2Held = controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2);
         bool downHeld = controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN);
+        bool leftPressed = controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT);
 
 
         if (bPressed) movingToPickup = !movingToPickup;
 
-        if (downHeld) {
-            toggle.move(127);
-        } else {
-            toggle.brake();
-        }
+        if (leftPressed) toggleReset = true;
+        else if (fabs(lemlib::angleError(0, toggleEnc.get_angle()/100, false)) < 5) toggleReset = false;
 
         if (movingToPickup) {
             lift.move_absolute(CASCADE_PICKUP_POS, 150);
@@ -475,7 +476,11 @@ void opcontrol() {
             else if (l2Held) lift.move(-96);
             else lift.brake();
 
-            if (downHeld) toggle.move(127);
+            if (downHeld) {
+                toggle.move(127);
+                toggleReset = false;
+            }
+            else if (toggleReset) toggle.move((190.0/36000) * (360 - toggleEnc.get_angle()));
             else toggle.brake();
         }
 
