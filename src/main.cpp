@@ -193,7 +193,7 @@ int gameColor = -1;
 // Inertial Sensor (port 7)
 pros::Imu imu(12);
 
-pros::Distance liftDist(18);
+
 // tracking wheels
 // vertical odometry rotation sensor, port 7, reversed
 pros::Rotation verticalEnc(-15);
@@ -329,14 +329,15 @@ void initialize() {
         char buf[3] = {0}; // two digits + null terminator
         size_t n = fread(buf, 1, 2, file);
         buf[n] = '\0'; // only use the bytes actually read
-        auton = (n > 0) ? atoi(buf) : 1;
-        if (auton < 0 || auton >= (int)autons.size()) auton = 1;
+        auton = (n > 0) ? atoi(buf) : 0;   // <-- CHANGE 1 TO 0
+        if (auton < 0 || auton >= (int)autons.size()) auton = 0; // <-- CHANGE 1 TO 0
         printf("Loaded Auton: %s\n", buf);
         fclose(file);
     } else {
-        auton = 1; // default if no file is found
+        auton = 0; // <-- CHANGE 1 TO 0
         printf("SD Card not found, defaulting to auton 0\n");
     }
+
 
     displayImage();
 

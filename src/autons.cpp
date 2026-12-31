@@ -14,7 +14,7 @@
 #include <vector>
 
 // index of the currently selected auton (cycled via the brain screen buttons)
-int auton = 1;
+int auton = 0;
 extern bool screenTaskRunning;
 
 lemlib::Pose origin(0, 0, 0);
@@ -437,7 +437,7 @@ void leftDominant() {
     intake();
     liftTo(SCORE_LOW_POS + ROT_BUFFER);
     toggle.move_relative(1440.0, 200);
-    pros::delay(700);
+    pros::delay(550);
 
     // move to goal (ayo sus)
     chassis.moveToPoint(24, -48, 600, {.forwards = false}, true);
@@ -457,15 +457,15 @@ void leftDominant() {
     pros::delay(50);
 
     // get ts 3 stack (shuhul = chud boi)
-    chassis.turnToPoint(27.5, -69, 600, {.forwards = false}, false);
+    chassis.turnToPoint(26.75, -69, 700, {.forwards = false}, false);
     intake();
-    moveWithVoltage(-30, -45);
+    moveWithVoltage(-35, -45);
     pros::delay(900);
 
     // pull out from 3 stack (pause)
     liftTo(SCORE_LOW_POS + ROT_BUFFER + 60);
-    chassis.moveToPoint(7, -45, 1000, {.forwards = true}, false);
-    chassis.turnToPoint(24, -48, 1000, {.forwards = false}, false);
+    chassis.moveToPoint(7, -45, 850, {.forwards = true}, false);
+    chassis.turnToPoint(24, -48, 500, {.forwards = false}, false);
 
     // go to goal
     chassis.moveToPoint(24,-48, 500, {.forwards = false}, false);
@@ -493,7 +493,7 @@ void leftDominant() {
     moveWithVoltage(-27.5, -27.5);
     pros::delay(500);
     //chassis.moveToPoint(chassis.getPose().theta )
-    liftTo(SCORE_LOW_POS+ROT_STACK_SIZE+ROT_BUFFER);
+    liftTo(SCORE_LOW_POS+ROT_STACK_SIZE+ROT_BUFFER+25);
 
     
 
@@ -501,9 +501,9 @@ void leftDominant() {
     // go to goal (3rd time)
     chassis.turnToPoint(24, -48, 750, {.forwards=false}, false);
     chassis.moveDistance(-20, 800, {.forwards=false});
-    chassis.waitUntil(14);
+    chassis.waitUntil(13);
     chassis.cancelMotion();
-    moveWithVoltage(-10, -10);
+    moveWithVoltage(-25, -25);
     pros::delay(300);
     stopDrive();
     liftTo(SCORE_LOW_POS+ROT_STACK_SIZE);
@@ -515,16 +515,17 @@ void leftDominant() {
     // go to 2nd stack
     chassis.moveDistance(7, 600, {}, false);
     liftTo(CASCADE_PICKUP_POS);
-    chassis.turnToPoint(48, -48, 550, {.forwards=false}, false);
+    intake();
+    chassis.turnToPoint(48, -48, 650, {.forwards=false}, false);
     intake();
     chassis.moveToPoint(48, -48, 800, {.forwards=false}, true);
     chassis.waitUntil(10);
     chassis.cancelMotion();
-    moveWithVoltage(-20, -20);
-    pros::delay(700);
+    moveWithVoltage(-20, -20); 
+    pros::delay(500);
     liftTo(SCORE_LOW_POS+ROT_BUFFER+ROT_STACK_SIZE + ROT_STACK_SIZE, 1100);
     moveWithVoltage(-30,-30);
-    pros::delay(250);
+    pros::delay(200);
     
 
     //go to goal (4th time)
@@ -547,7 +548,7 @@ void leftDominant() {
 // register each auton as {"Display Name", functionPointer}. Keep at least
 // one entry so the brain screen / autonomous() never index out of bounds.
 std::vector<std::tuple<std::string, void(*)()>> autons = {
-    {"PID Test", PIDTesting},
+    //{"PID Test", PIDTesting},
     {"left dom", leftDominant},
     // {"right dom", rightDominant},
     // {"left sub", leftSubmissive},
