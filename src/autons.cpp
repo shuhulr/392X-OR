@@ -46,17 +46,20 @@ void PIDTesting() {
     // chassis.turnToHeading(180, 2000, {}, false);
     // pros::delay(5000);
 
-    // chassis.setPose(0, 0, 0);
-    // chassis.turnToHeading(10, 2000, {}, false);
-    // pros::delay(5000);
-    // chassis.setPose(0, 0, 0);
-    // chassis.turnToHeading(20, 2000, {}, false);
-    // pros::delay(5000);
-    // chassis.setPose(0, 0, 0);
-    // chassis.turnToHeading(30, 2000, {}, false);
-    // pros::delay(5000);
-    // chassis.setPose(0, 0, 0);
-    // chassis.turnToHeading(39, 2000, {}, false);
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(120, 600, {}, false);
+    pros::delay(5000);
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(135, 650, {}, false);
+    pros::delay(5000);
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(150, 650, {}, false);
+    pros::delay(5000);
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(165, 700, {}, false);
+    pros::delay(5000);
+    chassis.setPose(0, 0, 0);
+    chassis.turnToHeading(179, 700, {}, false);
 
     // pidTuneAngular(10);
 
@@ -70,31 +73,31 @@ void PIDTesting() {
 
 
     // LATERAL
-    chassis.setPose(0, 0, 0);
-    chassis.moveDistance(6, 2000, {}, false);
-    pros::delay(2000);
-    chassis.moveDistance(-6, 2000, {.forwards=false}, false);
-    pros::delay(2000);
-    chassis.setPose(0, 0, chassis.getPose().theta);
-    chassis.moveDistance(12, 2000, {}, false);
-    pros::delay(2000);
-    chassis.moveDistance(-12, 2000, {.forwards=false}, false);
-    pros::delay(2000);
-    chassis.setPose(0, 0, chassis.getPose().theta);
-    chassis.moveDistance(24, 2000, {}, false);
-    pros::delay(2000);
-    chassis.moveDistance(-24, 2000, {.forwards=false}, false);
-    pros::delay(2000);
-    chassis.setPose(0, 0, chassis.getPose().theta);
-    chassis.moveDistance(36, 2000, {}, false);
-    pros::delay(2000);
-    chassis.moveDistance(-36, 2000, {.forwards=false}, false);
-    pros::delay(2000);
-    chassis.setPose(0, 0, chassis.getPose().theta);
-    chassis.moveDistance(48, 2000, {}, false);
-    pros::delay(2000);
-    chassis.moveDistance(-48, 2000, {.forwards=false}, false);
-    pros::delay(2000);
+    // chassis.setPose(0, 0, 0);
+    // chassis.moveDistance(6, 2000, {}, false);
+    // pros::delay(2000);
+    // chassis.moveDistance(-6, 2000, {.forwards=false}, false);
+    // pros::delay(2000);
+    // chassis.setPose(0, 0, chassis.getPose().theta);
+    // chassis.moveDistance(12, 2000, {}, false);
+    // pros::delay(2000);
+    // chassis.moveDistance(-12, 2000, {.forwards=false}, false);
+    // pros::delay(2000);
+    // chassis.setPose(0, 0, chassis.getPose().theta);
+    // chassis.moveDistance(24, 2000, {}, false);
+    // pros::delay(2000);
+    // chassis.moveDistance(-24, 2000, {.forwards=false}, false);
+    // pros::delay(2000);
+    // chassis.setPose(0, 0, chassis.getPose().theta);
+    // chassis.moveDistance(36, 2000, {}, false);
+    // pros::delay(2000);
+    // chassis.moveDistance(-36, 2000, {.forwards=false}, false);
+    // pros::delay(2000);
+    // chassis.setPose(0, 0, chassis.getPose().theta);
+    // chassis.moveDistance(48, 2000, {}, false);
+    // pros::delay(2000);
+    // chassis.moveDistance(-48, 2000, {.forwards=false}, false);
+    // pros::delay(2000);
 
 
     // chassis.moveToPoint(0, 6, 2000, {}, false);
@@ -445,11 +448,11 @@ void leftDominant() {
     chassis.cancelMotion();
     moveWithVoltage(-35, -35);
     liftTo(SCORE_LOW_POS);
-    pros::delay(525);
+    pros::delay(650);
 
     //score on goal
     stoptake();
-    pros::delay(300);
+    pros::delay(200);
 
     // move out from goal
     chassis.moveDistance(6, 600, {}, false);
@@ -548,7 +551,7 @@ void leftDominant() {
 // register each auton as {"Display Name", functionPointer}. Keep at least
 // one entry so the brain screen / autonomous() never index out of bounds.
 std::vector<std::tuple<std::string, void(*)()>> autons = {
-    //{"PID Test", PIDTesting},
+    {"PID Test", PIDTesting},
     {"left dom", leftDominant},
     // {"right dom", rightDominant},
     // {"left sub", leftSubmissive},
